@@ -2,19 +2,12 @@
 
 Convert an original PDF or Word CV into an editable BTO Word document in English, using the bundled R.R./A.F.R. master, Century Gothic typography and native square bullet lists.
 
-Version **4.1.2** aligns detailed output with the shared reference: role-title
-columns in the three-metric synthesis, one combined evidence/evaluation table per
-JD, and industries, recent employers/clients and location at the end. Methodology
-paragraphs and unsolicited validation questions stay out of the output.
-
-Version **4.1.1** reuses identical requirement ratings, rejects contradictory or
-duplicate checklist evidence, and caches readable PDF pages while marking textless
-pages for inspection. Named-candidate follow-ups reuse the existing ranking.
-
-Version **4.1.0** adds standard and detailed Score modes with the same assessment
-and weighted score. Detailed mode starts with must-have/nice-to-have match counts
-and overall score, followed by CV evidence, industries and recent employers/clients.
-Excel updates are now explicit-request only, with batch writes preferred.
+Version **4.2.0** exposes two independent scoring skills in the `$` picker:
+**Score** (`$score`) for concise rankings and **Score Detailed** (`$score-detailed`)
+for three-metric summaries and combined evidence/evaluation tables. Score no
+longer has a detailed mode. Both entry points share one assessment workflow,
+cache and calculator. Detailed evidence uses short task/tool phrases and omits
+phone/email. Excel updates remain explicit-request only.
 
 The CV formatter applies 5 pt after-spacing to every IT SKILLS bullet, including
 category-final bullets, using the same visible-gap logic as experience lists.
@@ -66,10 +59,17 @@ city/country, and a brief fit/gap description. Phone and email appear in chat
 only at **>=80/100**. Lower-scoring candidates are assessed privately and shown
 only when explicitly requested.
 
-Use natural wording such as **"detailed scoring"** or **"explain this candidate in
-detail"** to switch output modes. The three summary metrics count fully evidenced
-requirements; partial matches remain visible in the evidence table. The weighted
-score and ranking never change just because the output mode changes.
+Select **Score Detailed** or type `$score-detailed` for role-title columns in the
+three-metric summary and one evidence/evaluation table per JD. Evidence cells are
+short phrases; industries, recent employers/clients and location appear at the end.
+Phone/email are not displayed by Score Detailed. There is no mode switch inside
+Score. Both skills reuse the same assessment, so choosing a different entry point
+does not change scores.
+
+The entry points are [Score](skills/score/SKILL.md) and
+[Score Detailed](skills/score-detailed/SKILL.md). Shared assessment rules live once
+in [assessment.md](skills/score/references/assessment.md); the detailed layout is
+in [detailed-output.md](skills/score/references/detailed-output.md).
 
 Excel is secondary: **"update Excel"** explicitly requests synchronization after
 the chat assessment. Scores **>=80/100** qualify by default; an explicit named
@@ -126,7 +126,7 @@ Tests run in GitHub Actions on Windows and Linux. Checks cover date normalizatio
 
 The Word master is `skills/bto-cv/assets/BTO_CV_Template.docx`, paired with `skills/bto-cv/scripts/build_docx.py`. Only `word/document.xml` changes in generated documents. The anonymized master banner, styles, numbering and page settings remain intact. Do not force page counts or shrink fonts. Rendered pagination depends on content, fonts and software.
 
-For releases, bump `plugin.json`, keep instructions, examples and tests consistent, and run the full suite. Never commit candidate originals, approved candidate CVs, extracted text or reconciliation data. Use fictional examples such as [sample-cv.txt](examples/sample-cv.txt). The current onboarding PDFs are [BTO HR Team Setup](docs/BTO_HR_Team_Setup.pdf) and [BTO HR Owner Checklist](docs/BTO_HR_Owner_Checklist.pdf). They cover all three skills, migration, private Excel setup and Trello without uploads. Rebuild them with `python docs/build_guides.py` (ReportLab required), then render and inspect every page before publishing. The refreshed repository manifest remains the installation-version authority.
+For releases, bump `plugin.json`, keep instructions, examples and tests consistent, and run the full suite. Never commit candidate originals, approved candidate CVs, extracted text or reconciliation data. Use fictional examples such as [sample-cv.txt](examples/sample-cv.txt). The current onboarding PDFs are [BTO HR Team Setup](docs/BTO_HR_Team_Setup.pdf) and [BTO HR Owner Checklist](docs/BTO_HR_Owner_Checklist.pdf). They cover all four skills, migration, private Excel setup and Trello without uploads. Rebuild them with `python docs/build_guides.py` (ReportLab required), then render and inspect every page before publishing. The refreshed repository manifest remains the installation-version authority.
 
 ## Automatic updater
 
@@ -141,6 +141,6 @@ Maintainer: Keyan FEILI. Colleagues may generate and edit their own CVs; shared 
 Version 4.0.0 renames the plugin to `bto-hr` (display name **BTO HR**) and the
 Talent Pool skill to `trello`. The repository URL and marketplace registration
 remain unchanged. Refresh the marketplace, install `bto-hr@bto-cv-marketplace`,
-verify its three skills, then remove the old `bto-cv@bto-cv-marketplace` install
+verify its four skills, then remove the old `bto-cv@bto-cv-marketplace` install
 to avoid duplicates. Preserve private workbook configuration before removal and
 restore it in the new Score installation. Start a new chat after migration.

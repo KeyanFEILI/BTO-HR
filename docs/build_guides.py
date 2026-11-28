@@ -10,7 +10,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Image
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / 'plugin.json').read_text())['version']
-DATE = '20 November 2026'
+DATE = '28 November 2026'
 TEAL = colors.HexColor('#00665F')
 INK = colors.HexColor('#203239')
 STYLES = {
@@ -52,7 +52,7 @@ def build(name, story):
 
 team = [
     p('Set up BTO HR', 'title'),
-    p('One plugin. Three skills: BTO CV, Score and Trello. One-time setup for colleagues.', 'sub'),
+    p('One plugin. Four skills: BTO CV, Score, Score Detailed and Trello. One-time setup for colleagues.', 'sub'),
     p('1. Check access', 'h'),
     p('Confirm you can open <link href="https://github.com/KeyanFEILI/BTO-CV" color="#00665F">KeyanFEILI/BTO-CV</link> with your own GitHub account. If access is restricted, send your username to Keyan FEILI and accept the invitation.'),
     p('2. Open a local Codex chat', 'h'),
@@ -61,9 +61,9 @@ team = [
     p('Complete sign-in and hook review when prompted.', 'small'),
     p('3. Drop this PDF into Codex', 'h'),
     p('Attach this PDF and send the following message. The agent-readable installation checklist is on page 2; workflow setup is on page 3.'),
-    p('Set up BTO HR using all three pages of this guide. Reuse or migrate my installation, verify the three skills, guide sign-in and hook review, and configure the shared BTO candidates workbook. Connect Trello and verify board access. Report any setup steps that need my input.', 'box'),
+    p('Set up BTO HR using all three pages of this guide. Reuse or migrate my installation, verify the four skills, guide sign-in and hook review, and configure the shared BTO candidates workbook. Connect Trello and verify board access. Report any setup steps that need my input.', 'box'),
     p('4. Finish sign-in, then start a new chat', 'h'),
-    p('Complete GitHub, Microsoft or Trello sign-in yourself when needed. Review the BTO update hook when prompted. Start a new chat after installation; search for <b>bto-cv</b>, <b>score</b> or <b>trello</b> under BTO HR. Technical names use the prefix <b>bto-hr:</b>.'),
+    p('Complete GitHub, Microsoft or Trello sign-in yourself when needed. Review the BTO update hook when prompted. Start a new chat after installation; search for <b>bto-cv</b>, <b>score</b>, <b>score-detailed</b> or <b>trello</b> under BTO HR. Technical names use the prefix <b>bto-hr:</b>.'),
     p('Need help?', 'h'),
     p('Contact Keyan for GitHub access, the BTO candidates sharing link or Trello board access.'),
     PageBreak(),
@@ -77,7 +77,7 @@ team = [
     command('codex plugin marketplace upgrade bto-cv-marketplace'),
     command('codex plugin add bto-hr@bto-cv-marketplace --json'),
     command('codex plugin list --marketplace bto-cv-marketplace --json'),
-    p(f'The guide describes v{VERSION}. The current refreshed plugin.json is the version authority. Verify bto-hr is enabled and its installed version matches. Verify skills/bto-cv, skills/score and skills/trello each contain SKILL.md. Do not install three standalone copies.'),
+    p(f'The guide describes v{VERSION}. The current refreshed plugin.json is the version authority. Verify bto-hr is enabled and its installed version matches. Verify skills/bto-cv, skills/score, skills/score-detailed and skills/trello each contain SKILL.md. Do not install standalone copies.'),
     p('3. Migrate an older installation', 'h'),
     p('If bto-cv@bto-cv-marketplace or standalone Score/Talent Pool copies exist, preserve their private workbook configuration first. Install and verify BTO HR before removing the superseded plugin. Restore the private configuration in the new Score installation. Archive standalone duplicates outside skill discovery; preserve unrelated skills. Then remove the old plugin:'),
     command('codex plugin remove bto-cv@bto-cv-marketplace --json'),
@@ -94,20 +94,20 @@ team = [
     p('BTO HR : score', 'h'),
     p('Attach one or more JDs and multiple CVs. Define the role context and freeze JD-based criteria and weights before comparing candidates. Chat shows candidates scoring at least 60/100 with rank, match percentage, name, city/country and a brief fit/gap description. Rank remains chat-only; phone and email appear in chat only at 80/100 or above.'),
     p('The shared workbook is <b>BTO candidates</b>. When prompted, provide its Excel sharing link. Sign in to Microsoft if requested and make sure you can edit the workbook. Ask Keyan if you need the link or access.'),
-    p('Only when explicitly requested, update <b>BTO candidates</b> for candidates scoring <b>at least 80/100</b>; the chat ranking includes candidates scoring at least 60/100. Ask for detailed scoring to see must-have/nice-to-have counts, the overall weighted score, requirement evidence, industries and recent employers/clients. Both modes use the same assessment. Prefer bulk Excel writes and verify once. Lower-scoring candidates are assessed privately and shown only when explicitly requested. Match the JD to an existing role sheet. Create a new sheet only for an unrelated role, using the JD title and existing headers. Reuse candidate rows, leave missing data blank and preserve colleague notes, rates and existing known values. Read back writes and confirm save; otherwise report the sync blocker.'),
+    p('Only when explicitly requested, update <b>BTO candidates</b> for candidates scoring <b>at least 80/100</b>; the chat ranking includes candidates scoring at least 60/100. Select <b>Score Detailed</b> in the dollar-sign skill picker for match metrics and concise evidence/evaluation tables, followed by industries, recent employers/clients and location. It never shows phone/email. Score has no detailed mode; both scoring skills share the same assessment. Prefer bulk Excel writes and verify once. Lower-scoring candidates are assessed privately and shown only when explicitly requested. Match the JD to an existing role sheet. Create a new sheet only for an unrelated role, using the JD title and existing headers. Reuse candidate rows, leave missing data blank and preserve colleague notes, rates and existing known values. Read back writes and confirm save; otherwise report the sync blocker.'),
     p('BTO HR : trello', 'h'),
     p('Enable the Trello connection in Codex and complete Trello sign-in. Verify read access to the BTO LUX Talent Pool board: <link href="https://trello.com/b/rHwW3Keo/talent-pool" color="#00665F">Open Talent Pool</link>. Confirm its lists and labels load. Then attach CVs and ask to add candidates; the skill checks duplicates, fills profiles, chooses role lists and applies seniority. Ask explicitly for client opportunity copies.'),
     p('Acceptance report', 'h'),
-    p('Report installed version, the three visible skills, updater/hook status, sample CV result, BTO candidates edit access and Trello board access. List any remaining blockers. Verify actual Excel writes on the first explicit Excel-update request; use read-only service checks during installation.'),
+    p('Report installed version, the four visible skills, updater/hook status, sample CV result, BTO candidates edit access and Trello board access. List any remaining blockers. Verify actual Excel writes on the first explicit Excel-update request; use read-only service checks during installation.'),
 ]
 
 owner = [
     p('BTO HR owner checklist', 'title'),
     p('For Keyan FEILI. Use with BTO_HR_Team_Setup.pdf. Pilot on a colleague\'s own account.', 'sub'),
     p('1. Release and permissions', 'h'),
-    p('Confirm main contains the tested release and plugin.json names bto-hr. Keep the existing repository URL and bto-cv-marketplace registration. Verify all three packaged skills: bto-cv, score and trello. Provide repository access if needed; provide the BTO candidates sharing link with edit access and Trello board access.'),
+    p('Confirm main contains the tested release and plugin.json names bto-hr. Keep the existing repository URL and bto-cv-marketplace registration. Verify all four packaged skills: bto-cv, score, score-detailed and trello. Provide repository access if needed; provide the BTO candidates sharing link with edit access and Trello board access.'),
     p('2. Installation and migration', 'h'),
-    p('Have a colleague drop the team PDF into a local Codex chat and send its setup message. Confirm enabled version matches the refreshed manifest. Migrate bto-cv only after BTO HR works; preserve private Excel configuration first. Archive standalone Score/Talent Pool duplicates outside discovery. In a fresh chat, confirm only the three repository HR skills appear, alongside any unrelated installed tools.'),
+    p('Have a colleague drop the team PDF into a local Codex chat and send its setup message. Confirm enabled version matches the refreshed manifest. Migrate bto-cv only after BTO HR works; preserve private Excel configuration first. Archive standalone Score/Talent Pool duplicates outside discovery. In a fresh chat, confirm only the four repository HR skills appear, alongside any unrelated installed tools.'),
     p('3. Verify each capability separately', 'h'),
     p('<b>Updater:</b> installed hooks/update.py --force --check returns current or updated. Verify trusted SessionStart execution separately; direct execution does not prove hook lifecycle success.'),
     p('<b>CV:</b> convert the fictional sample; inspect all rendered pages, editable content, banner, native square bullets and 1.5-line spacing on Main responsibilities labels. Disclose missing fonts or rendering limits.'),
@@ -126,7 +126,7 @@ owner = [
     command('python docs/build_guides.py'),
     p('Render and inspect every onboarding page before publishing. Never commit private workbook configuration, candidate CVs, rankings or reconciliation data. '),
     p('5. Refresh an installation', 'h'),
-    p('After an update, verify standard and detailed chat output. Open BTO candidates only for an explicit Excel-update request; provide the sharing link if needed.'),
+    p('After an update, verify Score and Score Detailed output. Open BTO candidates only for an explicit Excel-update request; provide the sharing link if needed.'),
     command('codex plugin marketplace upgrade bto-cv-marketplace'),
     command('codex plugin add bto-hr@bto-cv-marketplace --json'),
     command('codex plugin list --marketplace bto-cv-marketplace --json'),

@@ -1,7 +1,7 @@
 # Reuse evidence, deliver the assessment, update Excel only when asked
 
 Follow the chat-first delivery sequence and display threshold in
-[SKILL.md](../SKILL.md). This reference covers evidence reuse and Excel planning.
+[the shared assessment workflow](assessment.md). This reference covers evidence reuse and Excel planning.
 
 ## Extraction and assessment reuse
 
