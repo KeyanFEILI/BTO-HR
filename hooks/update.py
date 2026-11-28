@@ -9,7 +9,9 @@ import time
 
 MARKET = 'bto-cv-marketplace'
 PLUGIN = 'bto-hr@' + MARKET
-SOURCE = 'https://github.com/KeyanFEILI/BTO-CV.git'
+SOURCE = 'https://github.com/KeyanFEILI/BTO-HR.git'
+SOURCES = {url for base in (SOURCE, 'https://github.com/KeyanFEILI/BTO-CV.git')
+           for url in (base, base[:-4])}
 
 def run(cli, args):
     env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never', GH_PROMPT_DISABLED='1')
@@ -55,7 +57,7 @@ def update(data_dir, cli=None, force=False, runner=run, now=None):
         sources = runner(cli, ['plugin', 'marketplace', 'list', '--json'])['marketplaces']
         source = next((m for m in sources if m['name'] == MARKET), {})
         origin = source.get('marketplaceSource', {})
-        if origin.get('sourceType') != 'git' or origin.get('source', '').rstrip('/') not in (SOURCE, SOURCE[:-4]):
+        if origin.get('sourceType') != 'git' or origin.get('source', '').rstrip('/') not in SOURCES:
             raise RuntimeError('Expected GitHub marketplace is not registered')
         def installed():
             result = runner(cli, ['plugin', 'list', '--marketplace', MARKET, '--json'])
@@ -106,7 +108,7 @@ def main():
             print('BTO updater: ' + result)
             if result == 'failed': raise SystemExit(1)
     except OSError:
-        notify('BTO CV updater cannot write its state. Ask Keyan to check plugin data-directory permissions.')
+        notify('BTO HR updater cannot write its state. Ask Keyan to check plugin data-directory permissions.')
         if args.check: raise SystemExit(1)
 
 if __name__ == '__main__':
