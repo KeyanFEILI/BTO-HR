@@ -1,8 +1,7 @@
-# Detailed chat assessment
+# Detailed output contract
 
-Use this reference only in detailed mode. Standard mode stays concise. Both modes
-use `rank.py` and the same weighted score; this is an explanation view, not a
-second scoring engine. Excel remains opt-in and uses concise descriptions.
+Used by the separate `score-detailed` skill. Both scoring skills share the same
+calculator and frozen assessment. Excel remains opt-in.
 
 ## Freeze the requirement checklist
 
@@ -62,14 +61,14 @@ shared evidence table or reuse one JD's evidence mapping for another.
 
 | JD Requirement | Resume Evidence | Evaluation |
 | --- | --- | --- |
-| Example required platform | Used in the current role at Example Company. | Matched; criterion points / weight |
-| Example optional tool (nice-to-have) | Related delivery documented; requested tool not stated. | Partial; criterion points / weight |
+| Example required platform | Production deployment at Example Company. | Matched; criterion points / weight |
+| Example optional tool (nice-to-have) | Related tool delivered; requested tool unverified. | Partial; criterion points / weight |
 | Example prerequisite | Source explicitly confirms a shortfall. | Not met; criterion points / weight |
 | Example required method | Not stated in the CV. | Not evidenced; criterion points / weight |
 
 Cover the complete frozen requirement checklist, including preferred requirements
-and gaps. Keep evidence concise and factual, using the CV's employer/client and
-role context where available. Keep exact quotes, filenames and page references
+and gaps. Use concise evidence phrases, normally 5–15 words, naming the task/tool and
+employer/client when supported; avoid repeating the requirement or full sentences. Keep exact quotes, filenames and page references
 in private assessment data unless the user asks for citations. Distinguish partial,
 confirmed shortfall and missing evidence in the Evaluation column itself.
 
@@ -84,8 +83,8 @@ Do not add introductory methodology/counting explanations, source-file preambles
 standalone evaluation prose, warnings about interpreting the score, conclusions,
 interview questions or a "Points to validate" section. Keep those notes private;
 show material gaps directly in the table. Provide extra explanation only when
-explicitly requested. Contact details follow the >=80 display rule, before the
-final background block.
+explicitly requested. Never include phone numbers or email addresses in detailed
+chat output; retain them privately for identity matching and requested Excel work.
 
 Finish each candidate with these fields, after all their JD tables:
 - **Industries:** CV-supported sectors, deduplicated; "Not stated" if absent.

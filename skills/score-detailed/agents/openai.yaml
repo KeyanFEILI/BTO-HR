@@ -1,0 +1,4 @@
+interface:
+  display_name: "Score Detailed"
+  short_description: "Compare CVs with concise evidence and scoring tables"
+  default_prompt: "Use $score-detailed to assess these CVs against each attached JD with detailed tables."

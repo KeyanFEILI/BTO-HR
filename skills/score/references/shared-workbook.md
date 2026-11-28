@@ -10,7 +10,7 @@ in that private local configuration when authorised. Never guess the destination
 A colleague must configure their own authorised link; no workbook is bundled.
 
 Use this workflow only after an explicit Excel-update request. Follow the
-chat-first sequence in [SKILL.md](../SKILL.md), including revised rankings. This is an in-task update, not a background watcher. Keep the link and
+chat-first sequence in [the shared assessment workflow](assessment.md), including revised rankings. This is an in-task update, not a background watcher. Keep the link and
 candidate data private; do not put them in a public repository. Never change
 sharing permissions or send invitations. Other users need their own existing
 workbook access; installing this skill does not grant it.
