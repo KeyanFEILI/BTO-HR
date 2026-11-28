@@ -51,6 +51,14 @@ class UpdateTests(unittest.TestCase):
     def test_different_source_not_modified(self):
         self.assertEqual(self.simulate(origin='https://github.com/other/repo.git'),'failed')
         self.assertEqual(len(self.calls),1)
+    def test_renamed_and_legacy_repository_sources_update(self):
+        for base in ('https://github.com/KeyanFEILI/BTO-HR', 'https://github.com/KeyanFEILI/BTO-CV'):
+            for suffix in ('', '.git', '.git/'):
+                with self.subTest(source=base+suffix):
+                    self.assertEqual(self.simulate(origin=base+suffix),'updated')
+    def test_repository_lookalike_is_not_updated(self):
+        self.assertEqual(self.simulate(origin='https://github.com/KeyanFEILI/BTO-HR.git.evil'),'failed')
+        self.assertEqual(len(self.calls),1)
     def test_disabled_not_reenabled(self):
         self.assertEqual(self.simulate(enabled=False),'disabled')
         self.assertFalse(any(x[:2]==['plugin','add'] for x in self.calls))

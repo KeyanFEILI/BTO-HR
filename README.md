@@ -2,6 +2,11 @@
 
 Convert an original PDF or Word CV into an editable BTO Word document in English, using the bundled R.R./A.F.R. master, Century Gothic typography and native square bullet lists.
 
+Version **4.2.1** clarifies multi-JD presentation, keeps required language gaps
+visible as unweighted detailed-table rows, and accepts both canonical and legacy
+repository URLs in the updater. Packaging tests protect the two distinct scoring
+entries and shared helpers.
+
 Version **4.2.0** exposes two independent scoring skills in the `$` picker:
 **Score** (`$score`) for concise rankings and **Score Detailed** (`$score-detailed`)
 for three-metric summaries and combined evidence/evaluation tables. Score no
@@ -29,9 +34,9 @@ Use a local Codex environment with plugin support, Python 3 and Git. The reposit
 
 Copy this message into a local Codex chat:
 
-> Install BTO CV from https://github.com/KeyanFEILI/BTO-CV.git. Check whether bto-hr@bto-cv-marketplace is already installed. If not, register the marketplace with `codex plugin marketplace add https://github.com/KeyanFEILI/BTO-CV.git --ref main`, then run `codex plugin add bto-hr@bto-cv-marketplace`. Verify that it is installed and enabled, preserve any standalone skill until the plugin is verified, and tell me when to start a new chat. Do not ask for passwords or tokens.
+> Install BTO HR from https://github.com/KeyanFEILI/BTO-HR.git. Check whether bto-hr@bto-cv-marketplace is already installed. If not, register the marketplace with `codex plugin marketplace add https://github.com/KeyanFEILI/BTO-HR.git --ref main`, then run `codex plugin add bto-hr@bto-cv-marketplace`. Verify that it is installed and enabled, preserve any standalone skill until the plugin is verified, and tell me when to start a new chat. Do not ask for passwords or tokens.
 
-After installation, start a new chat and select **BTO HR**, attach the original CV and ask for a BTO Word conversion. [Install BTO CV](codex://plugins/install/bto-hr?marketplace=bto-cv-marketplace) opens the install screen after marketplace registration where supported.
+After installation, start a new chat and select **BTO HR**, attach the original CV and ask for a BTO Word conversion. [Install BTO HR](codex://plugins/install/bto-hr?marketplace=bto-cv-marketplace) opens the install screen after marketplace registration where supported.
 
 To update:
 

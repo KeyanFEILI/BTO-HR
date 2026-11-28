@@ -45,7 +45,10 @@ to every candidate for that JD; correct it for everyone if needed.
 Assess skills, responsibility scope, relevant experience, seniority and sector
 evidence against that JD. Distinguish actual delivery from knowledge, training,
 exploration, plans and partial participation. Do not infer skills from an employer
-name or title. Cite CV filename/page and a short exact quote for each supported
+name or title. Recognise harmless spelling aliases such as `.NET`, `dotnet` and
+`dot net`, or `C#` and `C sharp`, without deducting for spelling alone. Preserve
+original wording in private evidence. Do not collapse different products, versions
+or scopes: .NET Framework does not prove .NET 8, and SQL does not prove Oracle. Cite CV filename/page and a short exact quote for each supported
 rating; explain partial matches and confirmed gaps briefly. Missing evidence is
 `unknown`, not proof the candidate lacks a skill. Count overlapping employment
 once when calculating duration; never invent months or resolve conflicting dates

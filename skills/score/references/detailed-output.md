@@ -47,7 +47,11 @@ three-row synthesis below. Columns are the actual JD role titles, even for one
 JD; never use "Result" or candidate names as those column headers. For multiple
 JDs, place eligible role results side by side. Keep the existing >=60 display
 threshold unless the user explicitly requests other results. Preserve each JD's
-calculated rank/order; do not invent a cross-role aggregate ranking.
+calculated rank/order; do not invent a cross-role aggregate ranking. With multiple
+candidates/JDs, group candidates using the first supplied JD's ranking, then append
+newly qualifying candidates in subsequent JD order. Label each role's evidence
+table with that candidate's calculated rank for that JD; the candidate sequence
+is not a separate overall ranking.
 
 | Metric | Intent Engineer | AI Engineer |
 | --- | --- | --- |
@@ -71,6 +75,11 @@ and gaps. Use concise evidence phrases, normally 5–15 words, naming the task/t
 employer/client when supported; avoid repeating the requirement or full sentences. Keep exact quotes, filenames and page references
 in private assessment data unless the user asks for citations. Distinguish partial,
 confirmed shortfall and missing evidence in the Evaluation column itself.
+
+Include required JD language conditions as concise, unweighted rows in each JD's
+evidence table, using the saved language checks. Keep language gaps/unknown levels
+visible without adding them to skill-match counts, criterion points or scores.
+Do not add a separate language list or validation section.
 
 Combine weighted evaluation with the evidence rows; never add a separate scoring
 breakdown table. When several requirements share one weighted criterion, show its

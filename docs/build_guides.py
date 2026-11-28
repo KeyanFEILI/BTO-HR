@@ -54,7 +54,7 @@ team = [
     p('Set up BTO HR', 'title'),
     p('One plugin. Four skills: BTO CV, Score, Score Detailed and Trello. One-time setup for colleagues.', 'sub'),
     p('1. Check access', 'h'),
-    p('Confirm you can open <link href="https://github.com/KeyanFEILI/BTO-CV" color="#00665F">KeyanFEILI/BTO-CV</link> with your own GitHub account. If access is restricted, send your username to Keyan FEILI and accept the invitation.'),
+    p('Confirm you can open <link href="https://github.com/KeyanFEILI/BTO-HR" color="#00665F">KeyanFEILI/BTO-HR</link> with your own GitHub account. If access is restricted, send your username to Keyan FEILI and accept the invitation.'),
     p('2. Open a local Codex chat', 'h'),
     p('Sign in to the Codex desktop app and start a local chat with command execution. For fewer installation prompts, select <b>Approve for me</b> below the message box. If unavailable, use <b>Ask for approval</b>.'),
     Image(str(ROOT/'docs/assets/approve-for-me.png'), width=13*cm, height=13*cm*237/858, hAlign='LEFT'),
@@ -73,7 +73,7 @@ team = [
     p('Reuse Python 3, Git and a plugin-capable Codex CLI. Guide supported installation for missing tools and user-controlled sign-in. Verify Git repository access non-interactively; browser sign-in alone is insufficient. Never request, print or store credentials. GitHub CLI is optional.'),
     p('2. Refresh and install', 'h'),
     p('Inspect current marketplaces and plugins first. Reuse the BTO Git source tracking main. Register only if absent:'),
-    command('codex plugin marketplace add https://github.com/KeyanFEILI/BTO-CV.git --ref main'),
+    command('codex plugin marketplace add https://github.com/KeyanFEILI/BTO-HR.git --ref main'),
     command('codex plugin marketplace upgrade bto-cv-marketplace'),
     command('codex plugin add bto-hr@bto-cv-marketplace --json'),
     command('codex plugin list --marketplace bto-cv-marketplace --json'),
@@ -134,7 +134,7 @@ owner = [
     p('6. Handle failures without discarding working setup', 'h'),
     p('Check Git access, Python, Codex CLI and supported sign-in flows. Do not delete credentials or bypass hook trust. CV conversion can use the last verified template/generator pair offline. Report Excel/Trello access failures separately. Preserve completed local rankings when sync is blocked.'),
     p('References', 'h'),
-    p('<link href="https://github.com/KeyanFEILI/BTO-CV" color="#00665F">BTO HR repository and current README</link><br/><link href="https://developers.openai.com/plugins/build/plugins" color="#00665F">Official OpenAI plugin documentation</link>', 'small'),
+    p('<link href="https://github.com/KeyanFEILI/BTO-HR" color="#00665F">BTO HR repository and current README</link><br/><link href="https://developers.openai.com/plugins/build/plugins" color="#00665F">Official OpenAI plugin documentation</link>', 'small'),
 ]
 
 if __name__ == '__main__':

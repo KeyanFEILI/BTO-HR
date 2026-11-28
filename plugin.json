@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bto-hr",
-  "version": "4.2.0",
+  "version": "4.2.1",
   "description": "Create BTO Word CVs, rank candidates against job descriptions, and organise Trello Talent Pool cards.",
   "author": {
     "name": "Keyan FEILI"
   },
-  "repository": "https://github.com/KeyanFEILI/BTO-CV",
+  "repository": "https://github.com/KeyanFEILI/BTO-HR",
   "extensions": {
     "com.openai": {
       "interface": {
