@@ -260,6 +260,13 @@ def normalize(data):
                 record['bullets']=responsibility_list(record['bullets'])
             if not any(record.values()): raise ValueError('Empty '+key+' entry')
             result[key].append(record)
+    seen_skills = set()
+    for group in result['skills']:
+        for bullet in group['bullets']:
+            key = re.sub(r'\s+', ' ', bullet).casefold().rstrip(' .;')
+            if key in seen_skills:
+                raise ValueError('Duplicate IT skills bullet; consolidate within IT SKILLS: ' + bullet)
+            seen_skills.add(key)
     if len(result['skills'])>4:
         raise ValueError('IT SKILLS supports at most four groups; consolidate categories without dropping tools or methods')
     if not any(result[k] for k in allowed-{'initials'}): raise ValueError('No CV content supplied')

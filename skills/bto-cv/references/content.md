@@ -23,11 +23,15 @@ The builder normalizes explicit numeric boundary dates and experience month name
 
 ## IT skills
 
-Keep every source or user-approved skill in IT SKILLS, even when it also appears under experience. Cross-section repetition is intentional: experience shows where a skill was used; IT SKILLS provides the complete inventory. Before delivery, compare the source/approved skills inventory against IT SKILLS and restore missing items. Keep the four-group limit; do not remove skills to reduce repetition across sections.
+Include source-supported tools, technologies, technical capabilities and established methods. Retain every distinct source or user-approved item that fits this scope, even when it also appears under experience. Add relevant supported items from experience without expanding duties into a second responsibility list. Keep generic duties, soft skills, business-domain descriptions and achievements under their corresponding experience; preserve meaningful source information there.
 
-Use no more than four coherent categories appropriate to that candidate. Retain all tools and methods from the source skills section; include relevant supported tools from experience environments where useful. Do not infer proficiency from a mention. Category consolidation is organizational, not a reason to remove skills. A possible grouping is Identity and data; Programming and frameworks; Systems and platforms; Methods and testing. These titles are examples, not a compulsory taxonomy.
+Use short noun phrases and up to four coherent categories suited to the candidate; fewer groups are welcome. Keep meaningful versions, modules, scope and proficiency qualifiers. Avoid action verbs, introductory phrases and claims such as "responsible for", "experienced in" or "ensuring successful delivery". Explicit user-approved wording takes precedence.
 
-Within IT SKILLS, use one occurrence of each skill where it makes sense: place it in the most relevant category and combine synonymous or overlapping descriptions. Preserve distinct technologies, versions, scope and proficiency qualifiers; do not merge related but different capabilities or lose a skill to enforce uniqueness. Reconcile the consolidated inventory against the source before delivery. Repetition under experience remains intentional.
+Place each item once in its most relevant category. Combine synonyms and overlaps while retaining distinct capabilities; Microsoft 365 and Microsoft Dynamics 365, for example, remain separate products. Repetition under experience is intentional. Before delivery, reconcile the concise inventory against the source, accounting for content placed under experience.
+
+For a project manager, "Microsoft Project; Azure DevOps" and "Business analysis; process mapping; UAT; Lean Six Sigma" fit. Stakeholder coordination, executive reporting and client relationship duties belong under experience. Select categories and items from each candidate's evidence.
+
+The generator rejects repeated whole skill bullets after case, whitespace and trailing punctuation normalization. It preserves supplied wording; source review handles relevance, overlapping items and concise phrasing.
 
 ## Languages and exams
 

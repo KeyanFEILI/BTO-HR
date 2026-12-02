@@ -138,6 +138,38 @@ class ContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'four groups'):
             builder.normalize({'initials':'T.E.','skills':groups+[{'category':'Extra','bullets':['Other tool']}]})
 
+    def test_duplicate_skill_bullets_fail_without_creating_output(self):
+        for repeated in ['Terraform', 'TERRAFORM.', 'Terraform;']:
+            for same_group in [True, False]:
+                groups=[{'category':'Cloud','bullets':['Terraform',repeated]}] if same_group else [
+                    {'category':'Cloud','bullets':['Terraform']},
+                    {'category':'Delivery','bullets':[repeated]}]
+                with self.subTest(repeated=repeated,same_group=same_group),tempfile.TemporaryDirectory() as tmp:
+                    output=Path(tmp)/'cv.docx'
+                    with self.assertRaisesRegex(ValueError,'Duplicate IT skills bullet'):
+                        builder.build({'initials':'T.E.','skills':groups},output)
+                    self.assertFalse(output.exists())
+
+    def test_skill_review_preserves_distinct_items_qualifiers_and_experience(self):
+        groups=[
+            {'category':'Platforms','bullets':['Microsoft 365','Microsoft Dynamics 365 (Finance)',
+                                             'Java 17','Java 21','Build Tools for Visual Studio']},
+            {'category':'Methods','bullets':['UAT; process mapping; Lean Six Sigma',
+                                           'Python (basic); Terraform (3 years)']}]
+        duties=['Coordinate stakeholders and report to the Board.',
+                'Implemented Microsoft Dynamics 365 (Finance).']
+        data={'initials':'T.E.','skills':groups,
+              'experience':[{'role':'Project Manager','bullets':duties}]}
+        original=copy.deepcopy(data)
+        normalized=builder.normalize(data)
+        self.assertEqual(normalized['skills'],groups)
+        self.assertEqual(normalized['experience'][0]['bullets'],duties)
+        self.assertEqual(builder.normalize(normalized),normalized)
+        self.assertEqual(data,original)
+        with self.assertRaisesRegex(ValueError,'Duplicate IT skills bullet'):
+            builder.normalize({'initials':'T.E.','skills':[
+                {'category':'Tools','bullets':['Azure DevOps','azure   devops.']}]})
+
     def test_responsibilities_are_not_rephrased_or_merged_by_the_generator(self):
         bullets=['Monitored access requests; did not own deployment.',
                  'Project A: wrote specifications and ran tests.',

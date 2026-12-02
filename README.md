@@ -2,6 +2,11 @@
 
 Convert an original PDF or Word CV into an editable BTO Word document in English, using the bundled R.R./A.F.R. master, Century Gothic typography and native square bullet lists.
 
+Version **4.2.5** keeps IT SKILLS concise with supported tools, technologies,
+technical capabilities and established methods. Duties and achievements stay
+under experience. Duplicate whole skill bullets fail validation. Language display
+omits A1/A2, maps C1 to Fluent and C2 to Native under the BTO convention.
+
 Version **4.2.1** clarifies multi-JD presentation, keeps required language gaps
 visible as unweighted detailed-table rows, and accepts both canonical and legacy
 repository URLs in the updater. Packaging tests protect the two distinct scoring
@@ -26,7 +31,7 @@ and validates the Excel projection before writing. Context-first criteria keep
 recommendations aligned with scores; a content-addressed cache reuses reconciled
 evidence, and a range planner prepares idempotent workbook updates with conflict
 checks. Direct range writes require a connected Excel session; the planner does
-not provide authentication or cloud access. It bundles BTO CV conversion, `score` for JD-specific rankings and shared Excel shortlists, and `trello` for Trello cards without file uploads. It also requires every source or user-approved skill to remain in IT SKILLS even when repeated under experience, with an inventory check before delivery. It retains the streamlined build-and-verify command and the measured Word layout: experience bullets have 5 pt after-spacing except the final bullet in each role, and all IT skills bullets have 5 pt after-spacing; other lists keep their existing spacing. Each “Main responsibilities:” label keeps its 1.5-line spacing. Wording stays unchanged unless translation or necessary cleanup is required. Candidate facts and documents are never repository fixtures.
+not provide authentication or cloud access. It bundles BTO CV conversion, `score` for JD-specific rankings and shared Excel shortlists, and `trello` for Trello cards without file uploads. IT SKILLS retains distinct source-supported tools, technologies, technical capabilities and methods, with an inventory check before delivery. It retains the streamlined build-and-verify command and the measured Word layout: experience bullets have 5 pt after-spacing except the final bullet in each role, and all IT skills bullets have 5 pt after-spacing; other lists keep their existing spacing. Each “Main responsibilities:” label keeps its 1.5-line spacing. Wording stays unchanged unless translation or necessary cleanup is required. Candidate facts and documents are never repository fixtures.
 
 ## Install and update
 
