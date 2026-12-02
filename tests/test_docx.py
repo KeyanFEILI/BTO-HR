@@ -24,7 +24,7 @@ class NativeWordTests(unittest.TestCase):
    paras=doc.getElementsByTagNameNS(W,'p')
    self.assertEqual([builder.text(p) for p in paras if p.getElementsByTagNameNS(W,'numPr')],['Portuguese - Business certified','French - DELF certified']+expected)
  def test_beginner_levels_are_not_promoted_to_professional(self):
-  for source in ['Basic','A2']:
+  for source in ['Basic']:
    for entry in ['French - '+source,'French ('+source+')','French: '+source.lower()]:
     with self.subTest(entry=entry),self.assertRaises(ValueError):builder.language_label(entry)
  def test_language_exams_move_to_certifications_without_losing_details(self):

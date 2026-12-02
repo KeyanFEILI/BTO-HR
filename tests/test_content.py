@@ -86,13 +86,15 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(builder.language_label('Japanese'),'Japanese')
         self.assertEqual(builder.language_label('German B1/B2'),'German (Professional)')
 
-    def test_a1_omitted_c2_native_and_exam_levels_preserved(self):
+    def test_beginner_levels_omitted_c1_fluent_c2_native_and_exams_preserved(self):
         data={'initials':'T.E.','languages':['Portuguese [C2]','French (C2)',
-              'English C1','Luxembourgish [A1]','German - A1 (Goethe-Zertifikat A1, 2024)']}
+              'English C1','Luxembourgish [A1]','Spanish [A2]',
+              'German - A1 (Goethe-Zertifikat A1, 2024)',
+              'Italian - A2 (CILS A2, 2023)']}
         normalized=builder.normalize(data)
         self.assertEqual(normalized['languages'],
                          ['Portuguese (Native)','French (Native)','English (Fluent)'])
-        self.assertEqual(normalized['certifications'],['German - Goethe-Zertifikat A1 | 2024'])
+        self.assertEqual(normalized['certifications'],['German - Goethe-Zertifikat A1 | 2024','Italian - CILS A2 | 2023'])
         self.assertEqual(builder.normalize(normalized),normalized)
         with tempfile.TemporaryDirectory() as tmp:
             output=Path(tmp)/'cv.docx'
@@ -100,8 +102,18 @@ class ContentTests(unittest.TestCase):
             with zipfile.ZipFile(output) as package:
                 document=package.read('word/document.xml').decode()
             self.assertNotIn('Luxembourgish',document)
+            self.assertNotIn('Spanish',document)
             self.assertIn('Portuguese (Native)',document)
         self.assertEqual(builder.language_parts('Japanese (JLPT N2)'),('Japanese',['Japanese - JLPT N2']))
+
+    def test_beginner_levels_accept_source_formats_and_ranges(self):
+        for level in ['A1','A2','A1/A2']:
+            for entry in ['French - '+level,'French ('+level+')','French ['+level+']',
+                          'French: '+level.lower(),'French CEFR '+level]:
+                with self.subTest(entry=entry):
+                    self.assertIsNone(builder.language_label(entry))
+        with self.assertRaises(ValueError):
+            builder.language_label('French (A2/B1)')
 
     def test_unknown_language_description_cannot_be_silently_shortened(self):
         for raw in ['English (Working proficiency)','Spanish (Strong foundational knowledge)','English (C1 / Native)']:

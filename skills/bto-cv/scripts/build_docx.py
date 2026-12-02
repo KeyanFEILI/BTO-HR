@@ -34,7 +34,7 @@ def strings(value, label):
 LANGUAGE_LEVELS={
     'native':'Native','mother tongue':'Native','bilingual':'Native','bilingue':'Native',
     'langue maternelle':'Native','fluent':'Fluent','courant':'Fluent','usage courant':'Fluent',
-    'c1':'Fluent','c2':'Native','a1':None,'b2':'Professional',
+    'c1':'Fluent','c2':'Native','a1':None,'a2':None,'b2':'Professional',
     'b1':'Professional','professional':'Professional',
     'full professional':'Professional','intermediate':'Professional',
     'bonnes notions':'Professional','très bonnes notions':'Professional',
