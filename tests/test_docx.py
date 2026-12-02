@@ -9,14 +9,14 @@ builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 W=builder.W
 class NativeWordTests(unittest.TestCase):
  def test_language_display_mapping_and_retention(self):
-  for source,expected in [('Native','Native'),('mother tongue','Native'),('Fluent','Fluent'),('C1','Fluent'),('C2','Fluent'),('B2','Professional'),('B1','Professional')]:
+  for source,expected in [('Native','Native'),('mother tongue','Native'),('Fluent','Fluent'),('C1','Fluent'),('C2','Native'),('B2','Professional'),('B1','Professional')]:
    for entry in ['French - '+source,'French ('+source+')','French: '+source.lower()]:
     with self.subTest(entry=entry):self.assertEqual(builder.language_label(entry),'French ('+expected+')')
   data={'initials':'T.E.','languages':['French (Native)','English - C2','Spanish - B2','German - B1','Italian - B2','Japanese','Dutch - Intermediate','Portuguese - C2 (Business certified)','French - B1 (DELF certified)']}
-  expected=['French (Native)','English (Fluent)','Spanish (Professional)','German (Professional)','Italian (Professional)','Japanese','Dutch (Professional)','Portuguese (Fluent)','French (Professional)']
+  expected=['French (Native)','English (Native)','Spanish (Professional)','German (Professional)','Italian (Professional)','Japanese','Dutch (Professional)','Portuguese (Native)','French (Professional)']
   self.assertEqual(builder.normalize(data)['languages'],expected)
   self.assertEqual(builder.language_label('French (CEFR B1)'),'French (Professional)')
-  self.assertEqual(builder.language_label('English (Fluent / C2)'),'English (Fluent)')
+  with self.assertRaises(ValueError):builder.language_label('English (Fluent / C2)')
   self.assertEqual(builder.normalize(dict(data,languages=expected))['languages'],expected)
   with tempfile.TemporaryDirectory() as tmp:
    output=Path(tmp)/'cv.docx';builder.build(data,output)
@@ -24,7 +24,7 @@ class NativeWordTests(unittest.TestCase):
    paras=doc.getElementsByTagNameNS(W,'p')
    self.assertEqual([builder.text(p) for p in paras if p.getElementsByTagNameNS(W,'numPr')],['Portuguese - Business certified','French - DELF certified']+expected)
  def test_beginner_levels_are_not_promoted_to_professional(self):
-  for source in ['Basic','A1','A2']:
+  for source in ['Basic','A2']:
    for entry in ['French - '+source,'French ('+source+')','French: '+source.lower()]:
     with self.subTest(entry=entry),self.assertRaises(ValueError):builder.language_label(entry)
  def test_language_exams_move_to_certifications_without_losing_details(self):
@@ -45,7 +45,7 @@ class NativeWordTests(unittest.TestCase):
    content=[builder.text(p) for p in builder.children(doc.getElementsByTagNameNS(W,'body')[0],'p') if builder.text(p)]
    self.assertEqual(content,['T.E.','CERTIFICATIONS AND TRAINING']+normalized['certifications']+['LANGUAGES']+normalized['languages'])
  def test_language_ranges_do_not_guess_or_leak_cefr(self):
-  self.assertEqual(builder.language_label('English (C1/C2)'),'English (Fluent)')
+  with self.assertRaises(ValueError):builder.language_label('English (C1/C2)')
   with self.assertRaises(ValueError):builder.language_label('French (A1 / A2 / B1)')
   self.assertEqual(builder.language_label('French-B1'),'French (Professional)')
   self.assertEqual(builder.language_parts('English - C1; IELTS (8.0, 2024)'),('English (Fluent)',['English - IELTS (8.0, 2024)']))

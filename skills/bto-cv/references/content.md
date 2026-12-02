@@ -35,10 +35,14 @@ English language names; source order; one proficiency in one pair of parentheses
 
 | Supplied description | Display |
 | --- | --- |
-| Native, mother tongue, langue maternelle, bilingual, bilingue | Native |
-| Fluent, C1, C2, courant, usage courant | Fluent |
-| Professional, Full Professional, B2, B1, A2, A1, Basic, Intermediate, notions, bonnes notions, très bonnes notions | Professional |
+| Native, mother tongue, langue maternelle, bilingual, bilingue, C2 | Native |
+| Fluent, C1, courant, usage courant | Fluent |
+| Professional, Full Professional, B2, B1, Intermediate, bonnes notions, très bonnes notions | Professional |
+| A1 | Omit the language from LANGUAGES |
+| A2, Basic, notions | Clarify; never promote to Professional |
 | No supplied level | Language name only |
+
+Omit A1 entries while retaining separately supplied exam details in CERTIFICATIONS AND TRAINING. C2 displays as Native under the user-approved BTO convention. This label does not independently establish mother-tongue status.
 
 An explicit user correction takes precedence. Do not infer native status from nationality, a language name, or an exam score. Unknown or conflicting descriptions need source reconciliation or user clarification; never silently truncate them or upgrade them.
 

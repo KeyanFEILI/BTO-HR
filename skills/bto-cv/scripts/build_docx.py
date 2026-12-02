@@ -34,7 +34,7 @@ def strings(value, label):
 LANGUAGE_LEVELS={
     'native':'Native','mother tongue':'Native','bilingual':'Native','bilingue':'Native',
     'langue maternelle':'Native','fluent':'Fluent','courant':'Fluent','usage courant':'Fluent',
-    'c1':'Fluent','c2':'Fluent','b2':'Professional',
+    'c1':'Fluent','c2':'Native','a1':None,'b2':'Professional',
     'b1':'Professional','professional':'Professional',
     'full professional':'Professional','intermediate':'Professional',
     'bonnes notions':'Professional','très bonnes notions':'Professional',
@@ -49,6 +49,7 @@ EXAM_PATTERN=(
 
 def language_parts(value):
     """Separate explicit proficiency from supplied exams; never infer a level from a score."""
+    value=value.replace('[','(').replace(']',')')
     boundary=re.search(r'\(|:|\s+[-\u2013\u2014]\s*|[-\u2013\u2014](?=(?:CEFR\s+)?'+LEVEL_PATTERN+r')',value,re.I)
     if boundary is None:
         boundary=re.search(r'\s+(?=(?:CEFR\s+)?'+LEVEL_PATTERN+r')',value,re.I)
@@ -93,6 +94,8 @@ def language_parts(value):
     if unknown:
         raise ValueError('Unmapped language proficiency; supply Native, Fluent or Professional using source evidence or an explicit user instruction: '+value)
     level=mapped[0] if mapped else ''
+    if mapped and level is None:
+        return None,certifications
     return name+(' ('+level+')' if level else ''),certifications
 
 def language_label(value):
@@ -229,7 +232,8 @@ def normalize(data):
     languages=[]
     for value in result['languages']:
         label,certifications=language_parts(value)
-        languages.append(label)
+        if label is not None:
+            languages.append(label)
         for certificate in certifications:
             if certificate.casefold() not in {v.casefold() for v in result['certifications']}:
                 result['certifications'].append(certificate)
