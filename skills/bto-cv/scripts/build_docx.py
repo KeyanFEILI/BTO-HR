@@ -31,13 +31,15 @@ def strings(value, label):
             raise ValueError(label + ' must contain content only, without a typed bullet prefix')
     return result
 
-LANGUAGE_LEVELS={
-    'native':'Native','mother tongue':'Native','bilingual':'Native','bilingue':'Native',
-    'langue maternelle':'Native','fluent':'Fluent','courant':'Fluent','usage courant':'Fluent',
-    'c1':'Fluent','c2':'Native','a1':None,'a2':None,'b2':'Professional',
-    'b1':'Professional','professional':'Professional',
-    'full professional':'Professional','intermediate':'Professional',
-    'bonnes notions':'Professional','très bonnes notions':'Professional',
+# None omits a language entry while preserving any separate exam details.
+LANGUAGE_LEVELS = {
+    'native': 'Native', 'mother tongue': 'Native', 'bilingual': 'Native',
+    'bilingue': 'Native', 'langue maternelle': 'Native', 'c2': 'Native',
+    'fluent': 'Fluent', 'courant': 'Fluent', 'usage courant': 'Fluent', 'c1': 'Fluent',
+    'professional': 'Professional', 'full professional': 'Professional',
+    'b2': 'Professional', 'b1': 'Professional', 'intermediate': 'Professional',
+    'bonnes notions': 'Professional', 'très bonnes notions': 'Professional',
+    'a1': None, 'a2': None,
 }
 LEVEL_PATTERN=r'\b(?:'+ '|'.join(re.escape(k) for k in sorted(LANGUAGE_LEVELS,key=len,reverse=True))+r')\b'
 EXAM_PATTERN=(
@@ -94,7 +96,7 @@ def language_parts(value):
     if unknown:
         raise ValueError('Unmapped language proficiency; supply Native, Fluent or Professional using source evidence or an explicit user instruction: '+value)
     level=mapped[0] if mapped else ''
-    if mapped and level is None:
+    if level is None:
         return None,certifications
     return name+(' ('+level+')' if level else ''),certifications
 

@@ -42,7 +42,7 @@ English language names; source order; one proficiency in one pair of parentheses
 | Basic, notions | Clarify; never promote to Professional |
 | No supplied level | Language name only |
 
-Omit A1 and A2 entries while retaining separately supplied exam details in CERTIFICATIONS AND TRAINING. C2 displays as Native under the user-approved BTO convention. This label does not independently establish mother-tongue status.
+Retain separately supplied exam details even when the language is omitted.
 
 An explicit user correction takes precedence. Do not infer native status from nationality, a language name, or an exam score. Unknown or conflicting descriptions need source reconciliation or user clarification; never silently truncate them or upgrade them.
 
