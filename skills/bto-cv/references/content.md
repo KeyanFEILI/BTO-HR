@@ -23,9 +23,9 @@ The builder normalizes explicit numeric boundary dates and experience month name
 
 ## IT skills
 
-Include source-supported tools, technologies, technical capabilities and established methods. Retain every distinct source or user-approved item that fits this scope, even when it also appears under experience. Add relevant supported items from experience without expanding duties into a second responsibility list. Keep generic duties, soft skills, business-domain descriptions and achievements under their corresponding experience; preserve meaningful source information there.
+Include source-supported tools, technologies, technical capabilities and established methods. Retain every distinct source or user-approved item that fits this scope, even when it also appears under experience. Add relevant supported items from experience without expanding duties into a second responsibility list. Keep generic duties, soft skills, business-domain descriptions and achievements under experience where the source establishes their context. Flag meaningful content that cannot be placed; never assign it to an unsupported role.
 
-Use short noun phrases and up to four coherent categories suited to the candidate; fewer groups are welcome. Keep meaningful versions, modules, scope and proficiency qualifiers. Avoid action verbs, introductory phrases and claims such as "responsible for", "experienced in" or "ensuring successful delivery". Explicit user-approved wording takes precedence.
+Use short noun phrases and up to four coherent categories suited to the candidate; fewer groups are welcome. Keep meaningful versions, modules, scope and proficiency qualifiers. Do not infer proficiency from a tool mention. Avoid action verbs, introductory phrases and claims such as "responsible for", "experienced in" or "ensuring successful delivery". Explicit user-approved wording takes precedence.
 
 Place each item once in its most relevant category. Combine synonyms and overlaps while retaining distinct capabilities; Microsoft 365 and Microsoft Dynamics 365, for example, remain separate products. Repetition under experience is intentional. Before delivery, reconcile the concise inventory against the source, accounting for content placed under experience.
 
