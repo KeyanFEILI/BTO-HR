@@ -48,6 +48,8 @@ Write a concise, approximately two-line Profile Note with the role, strongest su
 **Comments from Account Manager:**
 ```
 
+Keep Experience to the supported duration only, such as "10+ years". Put skills and project context in the concise Profile Note; leave Experience empty when the duration cannot be established.
+
 Fill fields only from the CV or supplied notes. Do not infer current availability from a career gap or source from a filename alone. Keep salary, candidate/subcontractor rate and client selling rate clearly distinguished, retaining supplied currency and period. Add Rate shared with client only when applicable information is supplied. Preserve existing account manager notes separately from the CV summary.
 
 ## Seniority
